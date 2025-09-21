@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "Video Test",
+  "usingComponents": {
+    "video-background": "../../components/VideoBackground/VideoBackground"
+  }
+}

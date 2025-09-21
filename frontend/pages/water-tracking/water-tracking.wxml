@@ -1,0 +1,123 @@
+<!--pages/water-tracking/water-tracking.wxml-->
+<view class="water-tracking-container">
+  <!-- 进度环形图 -->
+  <view class="progress-section">
+    <view class="progress-ring">
+      <view class="progress-circle" style="--progress: {{progress}}%">
+        <view class="progress-content">
+          <text class="current-amount">{{formatAmount(currentAmount)}}</text>
+          <text class="goal-amount">/ {{formatAmount(dailyGoal)}}</text>
+          <text class="progress-text">{{progress}}%</text>
+        </view>
+      </view>
+    </view>
+    
+    <view class="progress-info">
+      <text class="progress-title">今日饮水进度</text>
+      <text class="remaining-amount" wx:if="{{currentAmount < dailyGoal}}">
+        还需饮水 {{formatAmount(dailyGoal - currentAmount)}}
+      </text>
+      <text class="goal-reached" wx:else>🎉 已完成今日目标！</text>
+    </view>
+    
+    <button class="goal-setting-btn" bindtap="setDailyGoal">
+      设置目标
+    </button>
+  </view>
+
+  <!-- 快速添加按钮 -->
+  <view class="quick-add-section">
+    <view class="section-header">
+      <text class="section-title">快速添加</text>
+    </view>
+    
+    <view class="quick-buttons">
+      <view class="quick-btn" 
+            wx:for="{{quickAmounts}}" 
+            wx:key="value"
+            data-amount="{{item.value}}"
+            bindtap="quickAddWater">
+        <image class="quick-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="quick-label">{{item.label}}</text>
+        <text class="quick-amount">{{item.value}}ml</text>
+      </view>
+      
+      <view class="quick-btn custom" bindtap="showCustomInput">
+        <image class="quick-icon" src="/images/custom-icon.png" mode="aspectFit"></image>
+        <text class="quick-label">自定义</text>
+        <text class="quick-amount">输入量</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 一周进度 -->
+  <view class="weekly-section">
+    <view class="section-header">
+      <text class="section-title">本周进度</text>
+    </view>
+    
+    <view class="weekly-chart">
+      <view class="chart-item" 
+            wx:for="{{weeklyData}}" 
+            wx:key="date">
+        <view class="chart-bar">
+          <view class="bar-fill" style="height: {{item.progress}}%"></view>
+        </view>
+        <text class="chart-day {{item.isToday ? 'today' : ''}}">{{item.dayName}}</text>
+        <text class="chart-amount">{{formatAmount(item.amount)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日记录 -->
+  <view class="today-records-section" wx:if="{{todayWaterEntries.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">今日记录</text>
+    </view>
+    
+    <view class="records-list">
+      <view class="record-item" 
+            wx:for="{{todayWaterEntries}}" 
+            wx:key="id">
+        <view class="record-info">
+          <text class="record-amount">{{formatAmount(item.amount)}}</text>
+          <text class="record-time">{{formatTime(item.createdAt)}}</text>
+        </view>
+        <button class="delete-btn" 
+                data-id="{{item.id}}"
+                bindtap="deleteWaterEntry">删除</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 自定义输入弹窗 -->
+  <view class="custom-input-modal" wx:if="{{showCustomInput}}" bindtap="hideCustomInput">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">自定义饮水量</text>
+        <button class="close-btn" bindtap="hideCustomInput">×</button>
+      </view>
+      
+      <view class="modal-body">
+        <view class="input-group">
+          <input class="amount-input" 
+                 type="number" 
+                 value="{{customAmount}}" 
+                 bindinput="onCustomAmountInput"
+                 placeholder="请输入饮水量"
+                 focus="true"/>
+          <text class="input-unit">ml</text>
+        </view>
+        
+        <view class="input-tips">
+          <text>建议单次饮水量：100-1000ml</text>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="hideCustomInput">取消</button>
+        <button class="confirm-btn" bindtap="addCustomWater">添加</button>
+      </view>
+    </view>
+  </view>
+</view>

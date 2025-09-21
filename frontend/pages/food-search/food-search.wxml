@@ -1,0 +1,167 @@
+<!--pages/food-search/food-search.wxml-->
+<view class="food-search-container">
+  <!-- 搜索栏 -->
+  <view class="search-header">
+    <view class="search-box">
+      <image class="search-icon" src="/images/search-icon.png" mode="aspectFit"></image>
+      <input class="search-input" 
+             placeholder="搜索食物名称" 
+             value="{{searchKeyword}}"
+             bindinput="onSearchInput"
+             focus="true"/>
+      <view class="loading-indicator" wx:if="{{isSearching}}">
+        <view class="spinner"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索结果 -->
+  <view class="search-results" wx:if="{{showSearchResults}}">
+    <view class="results-header">
+      <text class="results-title">搜索结果</text>
+      <text class="results-count">共{{searchResults.length}}个结果</text>
+    </view>
+    
+    <view class="results-list">
+      <view class="food-item" 
+            wx:for="{{searchResults}}" 
+            wx:key="index"
+            data-food="{{item}}"
+            bindtap="selectFood">
+        <view class="food-info">
+          <text class="food-name">{{item.foodName}}</text>
+          <text class="food-calories">{{item.calories}}g卡路里/100g</text>
+        </view>
+        <view class="food-nutrition">
+          <text class="nutrition-item">蛋白质{{item.protein}}g</text>
+          <text class="nutrition-item">碳水{{item.carbs}}g</text>
+          <text class="nutrition-item">脂肪{{item.fat}}g</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 默认内容 -->
+  <view class="default-content" wx:if="{{!showSearchResults}}">
+    <!-- 搜索历史 -->
+    <view class="history-section" wx:if="{{searchHistory.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">搜索历史</text>
+        <button class="clear-btn" bindtap="clearSearchHistory">清除</button>
+      </view>
+      <view class="history-tags">
+        <view class="history-tag" 
+              wx:for="{{searchHistory}}" 
+              wx:key="index"
+              data-keyword="{{item}}"
+              bindtap="onHistoryTap">
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近食物 -->
+    <view class="recent-section" wx:if="{{recentFoods.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">最近添加</text>
+      </view>
+      <view class="food-list">
+        <view class="food-item" 
+              wx:for="{{recentFoods}}" 
+              wx:key="index"
+              data-food="{{item}}"
+              bindtap="selectFood">
+          <view class="food-info">
+            <text class="food-name">{{item.foodName}}</text>
+            <text class="food-calories">{{item.calories}}g卡路里/100g</text>
+          </view>
+          <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 热门食物 -->
+    <view class="popular-section">
+      <view class="section-header">
+        <text class="section-title">热门食物</text>
+      </view>
+      <view class="food-list">
+        <view class="food-item" 
+              wx:for="{{popularFoods}}" 
+              wx:key="index"
+              data-food="{{item}}"
+              bindtap="selectFood">
+          <view class="food-info">
+            <text class="food-name">{{item.foodName}}</text>
+            <text class="food-calories">{{item.calories}}g卡路里/100g</text>
+          </view>
+          <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 食物详情弹窗 -->
+  <view class="food-detail-modal" wx:if="{{showFoodDetail}}" bindtap="closeFoodDetail">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">{{selectedFood.foodName}}</text>
+        <button class="close-btn" bindtap="closeFoodDetail">×</button>
+      </view>
+      
+      <view class="modal-body">
+        <view class="quantity-section">
+          <text class="label">分量</text>
+          <view class="quantity-controls">
+            <input class="quantity-input" 
+                   type="number" 
+                   value="{{quantity}}" 
+                   bindinput="onQuantityChange"
+                   placeholder="100"/>
+            <text class="unit">克</text>
+          </view>
+        </view>
+        
+        <view class="meal-type-section">
+          <text class="label">餐次</text>
+          <picker class="meal-picker" 
+                  bindchange="onMealTypeChange" 
+                  value="{{selectedMealType}}"
+                  range="{{mealTypes}}"
+                  range-key="label">
+            <view class="picker-display">
+              <text>{{mealTypes[selectedMealType] || '早餐'}}</text>
+              <image class="arrow-icon" src="/images/arrow-down.png" mode="aspectFit"></image>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="nutrition-preview">
+          <text class="preview-title">营养信息 ({{quantity}}g)</text>
+          <view class="nutrition-grid">
+            <view class="nutrition-item">
+              <text class="nutrition-value">{{Math.round(selectedFood.calories * quantity / 100)}}g</text>
+              <text class="nutrition-label">卡路里</text>
+            </view>
+            <view class="nutrition-item">
+              <text class="nutrition-value">{{Math.round(selectedFood.protein * quantity / 100 * 10) / 10}}g</text>
+              <text class="nutrition-label">蛋白质</text>
+            </view>
+            <view class="nutrition-item">
+              <text class="nutrition-value">{{Math.round(selectedFood.carbs * quantity / 100 * 10) / 10}}g</text>
+              <text class="nutrition-label">碳水</text>
+            </view>
+            <view class="nutrition-item">
+              <text class="nutrition-value">{{Math.round(selectedFood.fat * quantity / 100 * 10) / 10}}g</text>
+              <text class="nutrition-label">脂肪</text>
+            </view>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="add-btn" bindtap="addFoodEntry">添加到记录</button>
+      </view>
+    </view>
+  </view>
+</view>

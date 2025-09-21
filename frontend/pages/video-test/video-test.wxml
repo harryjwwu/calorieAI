@@ -1,0 +1,58 @@
+<!--pages/video-test/video-test.wxml-->
+<view class="container">
+  <view class="header">
+    <text class="title">Video Test Page</text>
+  </view>
+
+  <!-- Test 1: Direct video element -->
+  <view class="test-section">
+    <text class="section-title">Test 1: Direct Video Element</text>
+    <video
+      class="test-video"
+      src="{{videoSrc}}"
+      autoplay="{{false}}"
+      controls="{{true}}"
+      loop="{{true}}"
+      muted="{{true}}"
+      bindloadeddata="onVideoReady"
+      binderror="onVideoError"
+      bindplay="onVideoPlay"
+      bindpause="onVideoPause"
+    />
+    <view class="status">
+      <text wx:if="{{videoReady}}" class="success">✓ Video Ready</text>
+      <text wx:if="{{videoError}}" class="error">✗ Video Error: {{errorMsg}}</text>
+    </view>
+  </view>
+
+  <!-- Test 2: VideoBackground Component -->
+  <view class="test-section">
+    <text class="section-title">Test 2: VideoBackground Component</text>
+    <video-background
+      src="{{videoSrc}}"
+      autoplay="{{false}}"
+      loop="{{true}}"
+      muted="{{true}}"
+    />
+  </view>
+
+  <!-- Debug Info -->
+  <view class="debug-section">
+    <text class="section-title">Debug Info</text>
+    <view class="debug-item">
+      <text>Video Source: {{videoSrc}}</text>
+    </view>
+    <view class="debug-item">
+      <text>Poster Source: {{posterSrc}}</text>
+    </view>
+    <view class="debug-item">
+      <text>Video Ready: {{videoReady ? 'Yes' : 'No'}}</text>
+    </view>
+    <view class="debug-item">
+      <text>Video Error: {{videoError ? 'Yes' : 'No'}}</text>
+    </view>
+  </view>
+
+  <!-- Test Button -->
+  <button class="test-btn" bindtap="testDirectVideo">Test Video Loading</button>
+</view>

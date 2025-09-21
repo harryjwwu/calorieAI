@@ -1,0 +1,120 @@
+<!--pages/home/home.wxml-->
+<view class="home-container">
+  <!-- 加载状态 -->
+  <view wx:if="{{isLoading}}" class="loading-container">
+    <view class="loading-spinner"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 主要内容 -->
+  <view wx:else class="content">
+    <!-- 用户信息栏 -->
+    <view class="user-header">
+      <image class="avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-info">
+        <text class="greeting">你好，{{userInfo.nickname}}</text>
+        <text class="date">{{dailyStats.date}}</text>
+      </view>
+    </view>
+
+    <!-- 卡路里进度环 -->
+    <view class="calorie-progress-section">
+      <view class="progress-ring">
+        <view class="progress-circle">
+          <view class="progress-text">
+            <text class="current-calories">{{dailyStats.food.calories}}</text>
+            <text class="unit">g</text>
+            <text class="target">/ {{userInfo.dailyCalorieGoal}}g</text>
+          </view>
+        </view>
+      </view>
+      <text class="progress-label">今日摄入卡路里</text>
+    </view>
+
+    <!-- 营养成分分布 -->
+    <view class="nutrition-section">
+      <view class="section-title">营养成分分布</view>
+      <view class="nutrition-grid">
+        <view class="nutrition-item">
+          <text class="nutrition-value">{{dailyStats.food.protein}}g</text>
+          <text class="nutrition-label">蛋白质</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-value">{{dailyStats.food.carbs}}g</text>
+          <text class="nutrition-label">碳水化合物</text>
+        </view>
+        <view class="nutrition-item">
+          <text class="nutrition-value">{{dailyStats.food.fat}}g</text>
+          <text class="nutrition-label">脂肪</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 运动和水分快览 -->
+    <view class="quick-stats">
+      <view class="stat-card">
+        <image class="stat-icon" src="/images/exercise-icon.png" mode="aspectFit"></image>
+        <view class="stat-info">
+          <text class="stat-value">{{dailyStats.exercise.caloriesBurned}}g</text>
+          <text class="stat-label">已消耗</text>
+        </view>
+      </view>
+      <view class="stat-card">
+        <image class="stat-icon" src="/images/water-icon.png" mode="aspectFit"></image>
+        <view class="stat-info">
+          <text class="stat-value">{{dailyStats.water.totalAmount}}ml</text>
+          <text class="stat-label">已饮水</text>
+        </view>
+        <view class="quick-water-buttons">
+          <button class="quick-water-btn" data-amount="250" bindtap="quickAddWater">+250ml</button>
+          <button class="quick-water-btn" data-amount="500" bindtap="quickAddWater">+500ml</button>
+        </view>
+      </view>
+    </view>
+
+    <!-- 最近食物 -->
+    <view class="recent-foods-section" wx:if="{{recentFoods.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">最近食物</text>
+        <text class="section-more" bindtap="navigateToAddFood">查看更多</text>
+      </view>
+      <scroll-view class="recent-foods-list" scroll-x="true">
+        <view class="recent-food-item" wx:for="{{recentFoods}}" wx:key="index">
+          <image class="food-image" src="{{item.imageUrl || '/images/food-placeholder.png'}}" mode="aspectFill"></image>
+          <text class="food-name">{{item.foodName}}</text>
+          <text class="food-calories">{{item.calories}}g</text>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- AI个性化建议 -->
+    <view class="ai-recommendations-section" wx:if="{{aiRecommendations.length > 0}}">
+      <view class="section-header">
+        <text class="section-title">AI智能建议</text>
+      </view>
+      
+      <scroll-view class="recommendations-scroll" scroll-x="true">
+        <view class="recommendation-card" 
+              wx:for="{{aiRecommendations}}" 
+              wx:key="id"
+              data-recommendation="{{item}}"
+              bindtap="handleRecommendationTap">
+          <view class="recommendation-icon">{{item.icon}}</view>
+          <view class="recommendation-content">
+            <text class="recommendation-title">{{item.title}}</text>
+            <text class="recommendation-text">{{item.content}}</text>
+          </view>
+          <view class="recommendation-type">{{item.type}}</view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 快速添加按钮 -->
+    <view class="quick-add-section">
+      <button class="add-food-btn" bindtap="navigateToAddFood">
+        <image class="add-icon" src="/images/add-icon.png" mode="aspectFit"></image>
+        <text>添加食物</text>
+      </button>
+    </view>
+  </view>
+</view>

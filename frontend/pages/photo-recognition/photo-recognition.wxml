@@ -1,0 +1,124 @@
+<!--pages/photo-recognition/photo-recognition.wxml-->
+<view class="photo-recognition-container">
+  <!-- 相机界面 -->
+  <view class="camera-section" wx:if="{{!imagePath}}">
+    <view class="camera-header">
+      <text class="title">拍照识别食物</text>
+      <text class="subtitle">将食物放在取景框内拍照</text>
+    </view>
+    
+    <view class="camera-frame">
+      <view class="frame-border"></view>
+      <text class="frame-hint">将食物放在框内</text>
+    </view>
+    
+    <view class="camera-controls">
+      <button class="control-btn secondary" bindtap="chooseFromAlbum">
+        <image class="btn-icon" src="/images/album-icon.png" mode="aspectFit"></image>
+        <text>相册</text>
+      </button>
+      
+      <button class="control-btn primary large" bindtap="takePhoto">
+        <image class="btn-icon" src="/images/camera-icon.png" mode="aspectFit"></image>
+      </button>
+      
+      <button class="control-btn secondary" bindtap="searchManually">
+        <image class="btn-icon" src="/images/search-icon.png" mode="aspectFit"></image>
+        <text>搜索</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 图片预览界面 -->
+  <view class="preview-section" wx:if="{{imagePath && !showResult}}">
+    <view class="preview-header">
+      <text class="title">确认图片</text>
+      <button class="retake-btn" bindtap="retakePhoto">重拍</button>
+    </view>
+    
+    <view class="preview-image-container">
+      <image class="preview-image" src="{{imagePath}}" mode="aspectFit"></image>
+    </view>
+    
+    <view class="preview-controls">
+      <button class="recognize-btn {{isRecognizing ? 'loading' : ''}}" 
+              bindtap="recognizeFood" 
+              disabled="{{isRecognizing}}">
+        <text wx:if="{{!isRecognizing}}">开始识别</text>
+        <text wx:else>识别中...</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 识别结果界面 -->
+  <view class="result-section" wx:if="{{showResult && recognitionResult}}">
+    <view class="result-header">
+      <text class="title">识别结果</text>
+      <button class="retake-btn" bindtap="retakePhoto">重新拍照</button>
+    </view>
+    
+    <view class="result-image-container">
+      <image class="result-image" src="{{imagePath}}" mode="aspectFit"></image>
+    </view>
+    
+    <view class="result-info">
+      <view class="food-name">
+        <text class="label">食物名称</text>
+        <text class="value">{{recognitionResult.foodName}}</text>
+      </view>
+      
+      <view class="quantity-section">
+        <text class="label">分量调整</text>
+        <view class="quantity-controls">
+          <input class="quantity-input" 
+                 type="number" 
+                 value="{{quantity}}" 
+                 bindinput="onQuantityChange"
+                 placeholder="100"/>
+          <text class="unit">克</text>
+        </view>
+      </view>
+      
+      <view class="meal-type-section">
+        <text class="label">餐次</text>
+        <picker class="meal-picker" 
+                bindchange="onMealTypeChange" 
+                value="{{selectedMealType}}"
+                range="{{mealTypes}}"
+                range-key="label">
+          <view class="picker-display">
+            <text>{{mealTypes[selectedMealType] || '早餐'}}</text>
+            <image class="arrow-icon" src="/images/arrow-down.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+      </view>
+      
+      <view class="nutrition-info">
+        <text class="section-title">营养信息 (基于{{quantity}}g)</text>
+        <view class="nutrition-grid">
+          <view class="nutrition-item">
+            <text class="nutrition-value">{{Math.round(recognitionResult.calories * quantity / 100)}}g</text>
+            <text class="nutrition-label">卡路里</text>
+          </view>
+          <view class="nutrition-item">
+            <text class="nutrition-value">{{Math.round(recognitionResult.protein * quantity / 100 * 10) / 10}}g</text>
+            <text class="nutrition-label">蛋白质</text>
+          </view>
+          <view class="nutrition-item">
+            <text class="nutrition-value">{{Math.round(recognitionResult.carbs * quantity / 100 * 10) / 10}}g</text>
+            <text class="nutrition-label">碳水</text>
+          </view>
+          <view class="nutrition-item">
+            <text class="nutrition-value">{{Math.round(recognitionResult.fat * quantity / 100 * 10) / 10}}g</text>
+            <text class="nutrition-label">脂肪</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    
+    <view class="result-actions">
+      <button class="action-btn secondary" bindtap="searchManually">手动搜索</button>
+      <button class="action-btn primary" bindtap="saveFoodEntry">保存记录</button>
+    </view>
+  </view>
+</view>

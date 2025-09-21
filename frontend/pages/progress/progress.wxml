@@ -1,0 +1,168 @@
+<!--pages/progress/progress.wxml-->
+<view class="progress-container">
+  <!-- 时间周期选择 -->
+  <view class="period-selector">
+    <picker class="period-picker" 
+            bindchange="onPeriodChange" 
+            value="{{currentPeriod}}"
+            range="{{periodOptions}}"
+            range-key="label">
+      <view class="picker-display">
+        <text>{{currentPeriodLabel}}</text>
+        <text class="arrow-icon">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 统计概览 -->
+  <view class="stats-overview" wx:if="{{statsData}}">
+    <view class="overview-card">
+      <view class="card-header">
+        <text class="card-title">{{statsData.period}}概览</text>
+        <text class="card-subtitle">{{statsData.daysCount}}天数据</text>
+      </view>
+      
+      <view class="stats-grid">
+        <view class="stat-item">
+          <text class="stat-value">{{statsData.avgCalories}}g</text>
+          <text class="stat-label">日均摄入</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{statsData.totalExercise}}g</text>
+          <text class="stat-label">总消耗</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{statsData.avgWater}}ml</text>
+          <text class="stat-label">日均饮水</text>
+        </view>
+        <view class="stat-item">
+          <text class="stat-value">{{statsData.goalAchievementRate}}%</text>
+          <text class="stat-label">目标达成</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 趋势图表 -->
+  <view class="chart-section" wx:if="{{chartData.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">卡路里趋势</text>
+    </view>
+    
+    <view class="chart-container">
+      <view class="chart-wrapper">
+        <view class="chart-bars">
+          <view class="chart-item" 
+                wx:for="{{chartData}}" 
+                wx:key="date">
+            <view class="bar-container">
+              <view class="goal-line"></view>
+              <view class="calorie-bar" style="height: {{item.chartHeight}}%"></view>
+              <view class="exercise-bar" style="height: {{(item.exercise / calorieGoal) * 100}}%"></view>
+            </view>
+            <text class="chart-day">{{item.dayName}}</text>
+          </view>
+        </view>
+        
+        <view class="chart-legend">
+          <view class="legend-item">
+            <view class="legend-color intake"></view>
+            <text>摄入</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-color burn"></view>
+            <text>消耗</text>
+          </view>
+          <view class="legend-item">
+            <view class="legend-color goal"></view>
+            <text>目标</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 营养分析 -->
+  <view class="nutrition-analysis" wx:if="{{nutritionTrends}}">
+    <view class="section-header">
+      <text class="section-title">营养分析</text>
+    </view>
+    
+    <view class="nutrition-card">
+      <view class="nutrition-summary">
+        <view class="summary-item">
+          <text class="summary-label">日均卡路里</text>
+          <text class="summary-value">{{nutritionTrends.avgCalories}}g</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">蛋白质</text>
+          <text class="summary-value">{{nutritionTrends.avgProtein}}g</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">碳水化合物</text>
+          <text class="summary-value">{{nutritionTrends.avgCarbs}}g</text>
+        </view>
+        <view class="summary-item">
+          <text class="summary-label">脂肪</text>
+          <text class="summary-value">{{nutritionTrends.avgFat}}g</text>
+        </view>
+      </view>
+      
+      <view class="nutrition-distribution">
+        <text class="distribution-title">营养素分布</text>
+        <view class="distribution-bars">
+          <view class="distribution-item">
+            <text class="distribution-label">蛋白质</text>
+            <view class="distribution-bar">
+              <view class="bar-fill protein" style="width: {{nutritionTrends.proteinPercentage}}%"></view>
+            </view>
+            <text class="distribution-percent">{{nutritionTrends.proteinPercentage}}%</text>
+          </view>
+          <view class="distribution-item">
+            <text class="distribution-label">碳水</text>
+            <view class="distribution-bar">
+              <view class="bar-fill carbs" style="width: {{nutritionTrends.carbsPercentage}}%"></view>
+            </view>
+            <text class="distribution-percent">{{nutritionTrends.carbsPercentage}}%</text>
+          </view>
+          <view class="distribution-item">
+            <text class="distribution-label">脂肪</text>
+            <view class="distribution-bar">
+              <view class="bar-fill fat" style="width: {{nutritionTrends.fatPercentage}}%"></view>
+            </view>
+            <text class="distribution-percent">{{nutritionTrends.fatPercentage}}%</text>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 快速操作 -->
+  <view class="quick-actions">
+    <view class="section-header">
+      <text class="section-title">快速操作</text>
+    </view>
+    
+    <view class="action-buttons">
+      <button class="action-btn" bindtap="navigateToWater">
+        <image class="action-icon" src="/images/water-icon.png" mode="aspectFit"></image>
+        <text>饮水记录</text>
+      </button>
+      <button class="action-btn" bindtap="navigateToExercise">
+        <image class="action-icon" src="/images/exercise-icon.png" mode="aspectFit"></image>
+        <text>运动记录</text>
+      </button>
+      <button class="action-btn" bindtap="showDatePicker">
+        <image class="action-icon" src="/images/calendar-icon.png" mode="aspectFit"></image>
+        <text>查看历史</text>
+      </button>
+    </view>
+  </view>
+
+  <!-- 日期选择器 -->
+  <picker wx:if="{{showDatePicker}}"
+          mode="date"
+          value="{{selectedDate}}"
+          bindchange="onDateChange">
+  </picker>
+</view>

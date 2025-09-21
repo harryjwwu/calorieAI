@@ -1,0 +1,303 @@
+/* pages/exercise/exercise.wxss */
+.exercise-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding-bottom: 120rpx;
+}
+
+/* 统计区域 */
+.stats-section {
+  padding: 40rpx;
+}
+
+.stats-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.stat-divider {
+  width: 1rpx;
+  height: 60rpx;
+  background-color: #e5e5ea;
+}
+
+/* 运动类型区域 */
+.exercise-types-section {
+  padding: 0 40rpx 40rpx;
+}
+
+.section-header {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24rpx;
+}
+
+.exercise-item {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.exercise-icon {
+  width: 64rpx;
+  height: 64rpx;
+  margin-bottom: 16rpx;
+}
+
+.exercise-name {
+  font-size: 28rpx;
+  color: #000;
+  text-align: center;
+}
+
+/* 今日运动记录 */
+.today-exercises-section {
+  padding: 0 40rpx 40rpx;
+}
+
+.exercises-list {
+  background-color: white;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.exercise-record {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #e5e5ea;
+}
+
+.exercise-record:last-child {
+  border-bottom: none;
+}
+
+.record-info {
+  flex: 1;
+}
+
+.record-name {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #000;
+  margin-bottom: 8rpx;
+}
+
+.record-details {
+  font-size: 28rpx;
+  color: #8e8e93;
+}
+
+.record-calories {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8rpx;
+}
+
+.calories-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #34C759;
+}
+
+.delete-btn {
+  background: none;
+  border: none;
+  color: #FF3B30;
+  font-size: 24rpx;
+  padding: 0;
+}
+
+/* 添加表单弹窗 */
+.add-form-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx;
+  border-bottom: 1rpx solid #e5e5ea;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 48rpx;
+  color: #8e8e93;
+  padding: 0;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  padding: 40rpx;
+}
+
+.form-item {
+  margin-bottom: 40rpx;
+}
+
+.form-label {
+  display: block;
+  font-size: 32rpx;
+  color: #8e8e93;
+  margin-bottom: 16rpx;
+}
+
+.duration-input-group {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.duration-input {
+  flex: 1;
+  height: 80rpx;
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.input-unit {
+  font-size: 32rpx;
+  color: #8e8e93;
+}
+
+.intensity-picker {
+  width: 100%;
+}
+
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80rpx;
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.picker-display text {
+  font-size: 32rpx;
+  color: #000;
+}
+
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+.calories-preview {
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.preview-label {
+  font-size: 32rpx;
+  color: #8e8e93;
+}
+
+.preview-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #34C759;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #e5e5ea;
+}
+
+.cancel-btn,
+.confirm-btn {
+  flex: 1;
+  height: 96rpx;
+  border: none;
+  font-size: 36rpx;
+  font-weight: 500;
+}
+
+.cancel-btn {
+  background-color: #f2f2f7;
+  color: #8e8e93;
+}
+
+.confirm-btn {
+  background-color: #007AFF;
+  color: white;
+}

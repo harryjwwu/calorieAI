@@ -1,0 +1,48 @@
+<!--pages/login-test/login-test.wxml-->
+<view class="login-page">
+  <!-- 简化的背景 -->
+  <view class="simple-background"></view>
+  
+  <!-- 内容区域 -->
+  <view class="content">
+    <!-- Logo 区域 -->
+    <view class="logo-section">
+      <image class="app-logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="app-name">Cal AI</text>
+      <text class="app-slogan">智能卡路里追踪助手</text>
+    </view>
+
+    <!-- 功能介绍 -->
+    <view class="feature-section">
+      <view class="feature-item">
+        <image class="feature-icon" src="/images/camera-icon.png" mode="aspectFit"></image>
+        <text class="feature-text">拍照识别食物</text>
+      </view>
+      <view class="feature-item">
+        <image class="feature-icon" src="/images/chart-icon.png" mode="aspectFit"></image>
+        <text class="feature-text">智能营养分析</text>
+      </view>
+      <view class="feature-item">
+        <image class="feature-icon" src="/images/target-icon.png" mode="aspectFit"></image>
+        <text class="feature-text">个性化目标设定</text>
+      </view>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-section">
+      <button 
+        class="login-btn {{isLoading ? 'loading' : ''}}"
+        bindtap="handleLogin"
+        disabled="{{isLoading}}"
+      >
+        <image 
+          wx:if="{{!isLoading}}"
+          class="wx-icon" 
+          src="/images/wechat-icon.png" 
+          mode="aspectFit"
+        ></image>
+        <text>{{isLoading ? '登录中...' : '微信登录'}}</text>
+      </button>
+    </view>
+  </view>
+</view>

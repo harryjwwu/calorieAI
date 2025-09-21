@@ -1,0 +1,79 @@
+{
+  "pages": [
+    "pages/login/login",
+    "pages/home/home",
+    "pages/add-food/add-food",
+    "pages/photo-recognition/photo-recognition",
+    "pages/food-search/food-search",
+    "pages/progress/progress",
+    "pages/exercise/exercise",
+    "pages/water-tracking/water-tracking",
+    "pages/settings/settings",
+    "pages/test/test",
+    "pages/video-test/video-test",
+    "pages/login-test/login-test",
+      "pages/simple-login/simple-login"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "Cal AI",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f8f8f8"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4CAF50",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "iconPath": "images/tabbar/home.png",
+        "selectedIconPath": "images/tabbar/home-active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/progress/progress",
+        "iconPath": "images/tabbar/progress.png",
+        "selectedIconPath": "images/tabbar/progress-active.png",
+        "text": "进展"
+      },
+      {
+        "pagePath": "pages/add-food/add-food",
+        "iconPath": "images/tabbar/add.png",
+        "selectedIconPath": "images/tabbar/add-active.png",
+        "text": "添加"
+      },
+      {
+        "pagePath": "pages/exercise/exercise",
+        "iconPath": "images/tabbar/exercise.png",
+        "selectedIconPath": "images/tabbar/exercise-active.png",
+        "text": "运动"
+      },
+      {
+        "pagePath": "pages/settings/settings",
+        "iconPath": "images/tabbar/settings.png",
+        "selectedIconPath": "images/tabbar/settings-active.png",
+        "text": "设置"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "你的位置信息将用于小程序位置接口的效果展示"
+    },
+    "scope.camera": {
+      "desc": "需要使用相机权限来拍摄食物照片进行识别"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation",
+    "chooseLocation"
+  ],
+  "style": "v2",
+  "useExtendedLib": {
+    "weui": true
+  },
+  "sitemapLocation": "sitemap.json"
+}

@@ -1,0 +1,197 @@
+<!--pages/settings/settings.wxml-->
+<view class="settings-container">
+  <!-- 用户信息卡片 -->
+  <view class="user-info-card" wx:if="{{userInfo}}">
+    <view class="user-header">
+      <image class="user-avatar" src="{{userInfo.avatar}}" mode="aspectFill"></image>
+      <view class="user-basic">
+        <text class="user-name">{{userInfo.nickname}}</text>
+        <text class="user-id">ID: {{userInfo.id.slice(-8)}}</text>
+      </view>
+      <button class="edit-btn" bindtap="startEditing" wx:if="{{!isEditing}}">编辑</button>
+    </view>
+    
+    <!-- BMI信息 -->
+    <view class="bmi-info" wx:if="{{userInfo.weight > 0 && userInfo.height > 0}}">
+      <view class="bmi-value">
+        <text class="bmi-number">{{calculateBMI()}}</text>
+        <text class="bmi-label">BMI</text>
+      </view>
+      <text class="bmi-status">{{getBMIStatus()}}</text>
+    </view>
+  </view>
+
+  <!-- 个人信息编辑 -->
+  <view class="personal-info-section">
+    <view class="section-header">
+      <text class="section-title">个人信息</text>
+      <view class="edit-actions" wx:if="{{isEditing}}">
+        <button class="action-btn cancel" bindtap="cancelEditing">取消</button>
+        <button class="action-btn save" bindtap="saveUserInfo">保存</button>
+      </view>
+    </view>
+    
+    <view class="info-list">
+      <view class="info-item">
+        <text class="info-label">昵称</text>
+        <input wx:if="{{isEditing}}" 
+               class="info-input" 
+               value="{{tempUserInfo.nickname}}" 
+               bindinput="onNicknameInput"
+               placeholder="请输入昵称"/>
+        <text wx:else class="info-value">{{userInfo.nickname || '未设置'}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">性别</text>
+        <picker wx:if="{{isEditing}}" 
+                class="info-picker" 
+                bindchange="onGenderChange" 
+                range="{{genderOptions}}"
+                range-key="label">
+          <view class="picker-display">
+            <text>{{getGenderText(tempUserInfo.gender)}}</text>
+            <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+        <text wx:else class="info-value">{{getGenderText(userInfo.gender)}}</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">年龄</text>
+        <input wx:if="{{isEditing}}" 
+               class="info-input" 
+               type="number"
+               value="{{tempUserInfo.age}}" 
+               bindinput="onAgeInput"
+               placeholder="请输入年龄"/>
+        <text wx:else class="info-value">{{userInfo.age || '未设置'}}岁</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">身高</text>
+        <input wx:if="{{isEditing}}" 
+               class="info-input" 
+               type="digit"
+               value="{{tempUserInfo.height}}" 
+               bindinput="onHeightInput"
+               placeholder="请输入身高"/>
+        <text wx:else class="info-value">{{userInfo.height || '未设置'}}cm</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">体重</text>
+        <input wx:if="{{isEditing}}" 
+               class="info-input" 
+               type="digit"
+               value="{{tempUserInfo.weight}}" 
+               bindinput="onWeightInput"
+               placeholder="请输入体重"/>
+        <text wx:else class="info-value">{{userInfo.weight || '未设置'}}kg</text>
+      </view>
+      
+      <view class="info-item">
+        <text class="info-label">活动水平</text>
+        <picker wx:if="{{isEditing}}" 
+                class="info-picker" 
+                bindchange="onActivityLevelChange" 
+                range="{{activityLevelOptions}}"
+                range-key="label">
+          <view class="picker-display">
+            <text>{{getActivityLevelText(tempUserInfo.activityLevel)}}</text>
+            <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+          </view>
+        </picker>
+        <text wx:else class="info-value">{{getActivityLevelText(userInfo.activityLevel)}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标设置 -->
+  <view class="goals-section">
+    <view class="section-header">
+      <text class="section-title">每日目标</text>
+      <button class="edit-btn" bindtap="showGoalSetting">设置</button>
+    </view>
+    
+    <view class="goals-list">
+      <view class="goal-item">
+        <image class="goal-icon" src="/images/calorie-icon.png" mode="aspectFit"></image>
+        <view class="goal-info">
+          <text class="goal-label">卡路里目标</text>
+          <text class="goal-value">{{userInfo.dailyCalorieGoal}}g</text>
+        </view>
+      </view>
+      
+      <view class="goal-item">
+        <image class="goal-icon" src="/images/water-icon.png" mode="aspectFit"></image>
+        <view class="goal-info">
+          <text class="goal-label">饮水目标</text>
+          <text class="goal-value">{{userInfo.dailyWaterGoal}}ml</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 应用设置 -->
+  <view class="app-settings-section">
+    <view class="section-header">
+      <text class="section-title">应用设置</text>
+    </view>
+    
+    <view class="settings-list">
+      <view class="setting-item" bindtap="clearAllData">
+        <image class="setting-icon" src="/images/delete-icon.png" mode="aspectFit"></image>
+        <text class="setting-label">清除所有数据</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+      
+      <view class="setting-item" bindtap="logout">
+        <image class="setting-icon" src="/images/logout-icon.png" mode="aspectFit"></image>
+        <text class="setting-label">退出登录</text>
+        <image class="arrow-icon" src="/images/arrow-right.png" mode="aspectFit"></image>
+      </view>
+    </view>
+  </view>
+
+  <!-- 目标设置弹窗 -->
+  <view class="goal-modal" wx:if="{{showGoalSetting}}" bindtap="hideGoalSetting">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">设置每日目标</text>
+        <button class="close-btn" bindtap="hideGoalSetting">×</button>
+      </view>
+      
+      <view class="modal-body">
+        <view class="goal-input-item">
+          <text class="input-label">卡路里目标</text>
+          <view class="input-group">
+            <input class="goal-input" 
+                   type="number" 
+                   value="{{tempCalorieGoal}}" 
+                   bindinput="onCalorieGoalInput"
+                   placeholder="2000"/>
+            <text class="input-unit">g</text>
+          </view>
+        </view>
+        
+        <view class="goal-input-item">
+          <text class="input-label">饮水目标</text>
+          <view class="input-group">
+            <input class="goal-input" 
+                   type="number" 
+                   value="{{tempWaterGoal}}" 
+                   bindinput="onWaterGoalInput"
+                   placeholder="2000"/>
+            <text class="input-unit">ml</text>
+          </view>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="modal-btn cancel" bindtap="hideGoalSetting">取消</button>
+        <button class="modal-btn confirm" bindtap="saveGoals">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

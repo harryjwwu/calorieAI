@@ -1,0 +1,200 @@
+/**app.wxss**/
+.container {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 200rpx 0;
+  box-sizing: border-box;
+}
+
+/* 全局样式 - 复制Cal AI设计风格 */
+page {
+  background-color: #f8f9fa;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+/* 主色调 */
+.primary-color {
+  color: #007AFF;
+}
+
+.primary-bg {
+  background-color: #007AFF;
+}
+
+/* 次要色调 */
+.secondary-color {
+  color: #34C759;
+}
+
+.secondary-bg {
+  background-color: #34C759;
+}
+
+/* 文字颜色 */
+.text-primary {
+  color: #000000;
+}
+
+.text-secondary {
+  color: #8E8E93;
+}
+
+.text-tertiary {
+  color: #C7C7CC;
+}
+
+/* 背景色 */
+.bg-white {
+  background-color: #FFFFFF;
+}
+
+.bg-gray {
+  background-color: #F2F2F7;
+}
+
+/* 圆角 */
+.border-radius-small {
+  border-radius: 8rpx;
+}
+
+.border-radius-medium {
+  border-radius: 16rpx;
+}
+
+.border-radius-large {
+  border-radius: 24rpx;
+}
+
+/* 阴影 */
+.shadow-small {
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.shadow-medium {
+  box-shadow: 0 4rpx 16rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 按钮样式 */
+.btn-primary {
+  background-color: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 24rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+.btn-secondary {
+  background-color: #F2F2F7;
+  color: #007AFF;
+  border: none;
+  border-radius: 24rpx;
+  padding: 24rpx 48rpx;
+  font-size: 32rpx;
+  font-weight: 500;
+}
+
+/* 卡片样式 */
+.card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  margin: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+/* 输入框样式 */
+.input-field {
+  background-color: #F2F2F7;
+  border-radius: 16rpx;
+  padding: 24rpx 32rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+/* 列表项样式 */
+.list-item {
+  background-color: white;
+  padding: 32rpx;
+  border-bottom: 1rpx solid #E5E5EA;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.list-item:last-child {
+  border-bottom: none;
+}
+
+/* 进度条样式 */
+.progress-bar {
+  width: 100%;
+  height: 8rpx;
+  background-color: #E5E5EA;
+  border-radius: 4rpx;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background-color: #34C759;
+  transition: width 0.3s ease;
+}
+
+/* 标签样式 */
+.tag {
+  background-color: #F2F2F7;
+  color: #8E8E93;
+  padding: 8rpx 16rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  display: inline-block;
+}
+
+.tag.active {
+  background-color: #007AFF;
+  color: white;
+}
+
+/* 图标样式 */
+.icon {
+  width: 48rpx;
+  height: 48rpx;
+}
+
+.icon-large {
+  width: 64rpx;
+  height: 64rpx;
+}
+
+/* 居中对齐 */
+.text-center {
+  text-align: center;
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* 间距 */
+.margin-small {
+  margin: 16rpx;
+}
+
+.margin-medium {
+  margin: 32rpx;
+}
+
+.padding-small {
+  padding: 16rpx;
+}
+
+.padding-medium {
+  padding: 32rpx;
+}

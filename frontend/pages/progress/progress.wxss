@@ -1,0 +1,344 @@
+/* pages/progress/progress.wxss */
+.progress-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding-bottom: 120rpx;
+}
+
+/* 时间周期选择 */
+.period-selector {
+  background-color: white;
+  margin: 40rpx;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.period-picker {
+  width: 100%;
+}
+
+.picker-display {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 80rpx;
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+}
+
+.picker-display text {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #000;
+}
+
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+/* 统计概览 */
+.stats-overview {
+  margin: 0 40rpx 40rpx;
+}
+
+.overview-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.card-header {
+  margin-bottom: 32rpx;
+}
+
+.card-title {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 8rpx;
+}
+
+.card-subtitle {
+  font-size: 28rpx;
+  color: #8e8e93;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32rpx;
+}
+
+.stat-item {
+  text-align: center;
+}
+
+.stat-value {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #007AFF;
+  margin-bottom: 8rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+/* 趋势图表 */
+.chart-section {
+  margin: 0 40rpx 40rpx;
+}
+
+.section-header {
+  margin-bottom: 32rpx;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.chart-container {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.chart-wrapper {
+  height: 300rpx;
+  position: relative;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 240rpx;
+  margin-bottom: 20rpx;
+}
+
+.chart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+}
+
+.bar-container {
+  width: 32rpx;
+  height: 200rpx;
+  position: relative;
+  margin-bottom: 16rpx;
+}
+
+.goal-line {
+  position: absolute;
+  top: 20%;
+  left: -8rpx;
+  right: -8rpx;
+  height: 2rpx;
+  background-color: #FF9500;
+  z-index: 2;
+}
+
+.calorie-bar {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background-color: #007AFF;
+  border-radius: 16rpx;
+  min-height: 8rpx;
+}
+
+.exercise-bar {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 8rpx;
+  background-color: #34C759;
+  border-radius: 4rpx;
+  min-height: 8rpx;
+}
+
+.chart-day {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.chart-legend {
+  display: flex;
+  justify-content: center;
+  gap: 32rpx;
+  margin-top: 20rpx;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.legend-color {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 2rpx;
+}
+
+.legend-color.intake {
+  background-color: #007AFF;
+}
+
+.legend-color.burn {
+  background-color: #34C759;
+}
+
+.legend-color.goal {
+  background-color: #FF9500;
+}
+
+.legend-item text {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+/* 营养分析 */
+.nutrition-analysis {
+  margin: 0 40rpx 40rpx;
+}
+
+.nutrition-card {
+  background-color: white;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.nutrition-summary {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24rpx;
+  margin-bottom: 40rpx;
+}
+
+.summary-item {
+  text-align: center;
+}
+
+.summary-label {
+  display: block;
+  font-size: 24rpx;
+  color: #8e8e93;
+  margin-bottom: 8rpx;
+}
+
+.summary-value {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.nutrition-distribution {
+  border-top: 1rpx solid #e5e5ea;
+  padding-top: 32rpx;
+}
+
+.distribution-title {
+  display: block;
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 24rpx;
+}
+
+.distribution-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+.distribution-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.distribution-label {
+  width: 80rpx;
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.distribution-bar {
+  flex: 1;
+  height: 16rpx;
+  background-color: #f2f2f7;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.3s ease;
+}
+
+.bar-fill.protein {
+  background-color: #FF3B30;
+}
+
+.bar-fill.carbs {
+  background-color: #007AFF;
+}
+
+.bar-fill.fat {
+  background-color: #FF9500;
+}
+
+.distribution-percent {
+  width: 60rpx;
+  text-align: right;
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+/* 快速操作 */
+.quick-actions {
+  margin: 0 40rpx 40rpx;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 24rpx;
+}
+
+.action-btn {
+  flex: 1;
+  background-color: white;
+  border: none;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.action-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-bottom: 16rpx;
+}
+
+.action-btn text {
+  font-size: 28rpx;
+  color: #000;
+}

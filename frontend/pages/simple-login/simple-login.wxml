@@ -1,0 +1,28 @@
+<!--pages/simple-login/simple-login.wxml-->
+<view class="container">
+  <view class="content">
+    <!-- Logo 区域 -->
+    <view class="logo-section">
+      <image class="app-logo" src="/images/logo.png" mode="aspectFit"></image>
+      <text class="app-name">Cal AI</text>
+      <text class="app-slogan">智能卡路里追踪助手</text>
+    </view>
+
+    <!-- 登录按钮 -->
+    <view class="login-section">
+      <button 
+        class="login-btn"
+        bindtap="handleLogin"
+        disabled="{{isLoading}}"
+      >
+        <image 
+          wx:if="{{!isLoading}}"
+          class="wx-icon" 
+          src="/images/wechat-icon.png" 
+          mode="aspectFit"
+        ></image>
+        <text>{{isLoading ? '登录中...' : '微信登录'}}</text>
+      </button>
+    </view>
+  </view>
+</view>

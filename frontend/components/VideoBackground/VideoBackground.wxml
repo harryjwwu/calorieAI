@@ -1,0 +1,71 @@
+<!-- VideoBackground Component Template -->
+<view class="video-background">
+  <!-- Background Video -->
+  <video
+    wx:if="{{!showFallback && src}}"
+    id="background-video"
+    class="background-video"
+    src="{{src}}"
+
+    autoplay="{{autoplay}}"
+    loop="{{loop}}"
+    muted="{{muted}}"
+    object-fit="cover"
+    show-center-play-btn="{{false}}"
+    show-play-btn="{{false}}"
+    controls="{{false}}"
+    show-loading="{{false}}"
+    show-fullscreen-btn="{{false}}"
+    show-progress="{{false}}"
+    enable-progress-gesture="{{false}}"
+    play-btn-position="center"
+    bindloadeddata="onVideoReady"
+    binderror="onVideoError"
+    bindplay="onVideoPlay"
+    bindpause="onVideoPause"
+    bindended="onVideoEnded"
+    bindwaiting="onVideoWaiting"
+    bindcanplay="onVideoCanPlay"
+  />
+  
+  <!-- Fallback Background Image -->
+  <image
+    wx:if="{{showFallback && poster}}"
+    class="fallback-image"
+    src="{{poster}}"
+    mode="aspectFill"
+    lazy-load="{{false}}"
+  />
+  
+  <!-- Default Background -->
+  <view
+    wx:if="{{!src && !poster}}"
+    class="default-background"
+  ></view>
+  
+  <!-- Video Overlay -->
+  <view class="video-overlay"></view>
+  
+  <!-- Loading Indicator -->
+  <view 
+    wx:if="{{!isVideoReady && !showFallback && src}}"
+    class="loading-indicator"
+  >
+    <view class="loading-spinner"></view>
+    <text class="loading-text">Loading video...</text>
+  </view>
+  
+  <!-- Error Retry Button -->
+  <view 
+    wx:if="{{hasError && showFallback}}"
+    class="error-retry"
+  >
+    <button 
+      class="retry-button"
+      size="mini"
+      bindtap="retryVideo"
+    >
+      Retry
+    </button>
+  </view>
+</view>

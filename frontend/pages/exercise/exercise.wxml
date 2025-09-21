@@ -1,0 +1,112 @@
+<!--pages/exercise/exercise.wxml-->
+<view class="exercise-container">
+  <!-- 今日运动统计 -->
+  <view class="stats-section">
+    <view class="stats-card">
+      <view class="stat-item">
+        <text class="stat-value">{{totalCaloriesBurned}}g</text>
+        <text class="stat-label">已消耗卡路里</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{formatDuration(totalDuration)}}</text>
+        <text class="stat-label">运动时长</text>
+      </view>
+      <view class="stat-divider"></view>
+      <view class="stat-item">
+        <text class="stat-value">{{todayExercises.length}}</text>
+        <text class="stat-label">运动次数</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 运动类型选择 -->
+  <view class="exercise-types-section">
+    <view class="section-header">
+      <text class="section-title">选择运动类型</text>
+    </view>
+    
+    <view class="exercise-grid">
+      <view class="exercise-item" 
+            wx:for="{{exerciseTypes}}" 
+            wx:key="name"
+            data-exercise="{{item}}"
+            bindtap="selectExercise">
+        <image class="exercise-icon" src="{{item.icon}}" mode="aspectFit"></image>
+        <text class="exercise-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日运动记录 -->
+  <view class="today-exercises-section" wx:if="{{todayExercises.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">今日运动记录</text>
+    </view>
+    
+    <view class="exercises-list">
+      <view class="exercise-record" 
+            wx:for="{{todayExercises}}" 
+            wx:key="id">
+        <view class="record-info">
+          <text class="record-name">{{item.exerciseName}}</text>
+          <text class="record-details">{{formatDuration(item.duration)}} · {{item.getIntensityName()}}</text>
+        </view>
+        <view class="record-calories">
+          <text class="calories-value">-{{item.caloriesBurned}}g</text>
+          <button class="delete-btn" 
+                  data-id="{{item.id}}"
+                  bindtap="deleteExercise">删除</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加运动表单弹窗 -->
+  <view class="add-form-modal" wx:if="{{showAddForm}}" bindtap="closeAddForm">
+    <view class="modal-content" catchtap="">
+      <view class="modal-header">
+        <text class="modal-title">添加{{selectedExercise.name}}</text>
+        <button class="close-btn" bindtap="closeAddForm">×</button>
+      </view>
+      
+      <view class="modal-body">
+        <view class="form-item">
+          <text class="form-label">运动时长</text>
+          <view class="duration-input-group">
+            <input class="duration-input" 
+                   type="number" 
+                   value="{{duration}}" 
+                   bindinput="onDurationInput"
+                   placeholder="30"/>
+            <text class="input-unit">分钟</text>
+          </view>
+        </view>
+        
+        <view class="form-item">
+          <text class="form-label">运动强度</text>
+          <picker class="intensity-picker" 
+                  bindchange="onIntensityChange" 
+                  value="{{intensity}}"
+                  range="{{intensityOptions}}"
+                  range-key="label">
+            <view class="picker-display">
+              <text>{{currentIntensityLabel}}</text>
+              <image class="arrow-icon" src="/images/arrow-down.png" mode="aspectFit"></image>
+            </view>
+          </picker>
+        </view>
+        
+        <view class="calories-preview">
+          <text class="preview-label">预估消耗</text>
+          <text class="preview-value">{{calculateEstimatedCalories()}}g 卡路里</text>
+        </view>
+      </view>
+      
+      <view class="modal-footer">
+        <button class="cancel-btn" bindtap="closeAddForm">取消</button>
+        <button class="confirm-btn" bindtap="addExerciseEntry">添加记录</button>
+      </view>
+    </view>
+  </view>
+</view>

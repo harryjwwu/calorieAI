@@ -1,0 +1,26 @@
+<!--pages/add-food/add-food.wxml-->
+<view class="add-food-container">
+  <view class="header">
+    <text class="title">添加食物</text>
+  </view>
+
+  <view class="options-grid">
+    <view class="option-card" bindtap="takePhoto">
+      <image class="option-icon" src="/images/camera-icon.png" mode="aspectFit"></image>
+      <text class="option-title">拍照识别</text>
+      <text class="option-desc">拍摄食物照片自动识别</text>
+    </view>
+
+    <view class="option-card" bindtap="scanBarcode">
+      <image class="option-icon" src="/images/barcode-icon.png" mode="aspectFit"></image>
+      <text class="option-title">扫描条形码</text>
+      <text class="option-desc">扫描包装食品条形码</text>
+    </view>
+
+    <view class="option-card" bindtap="searchFood">
+      <image class="option-icon" src="/images/search-icon.png" mode="aspectFit"></image>
+      <text class="option-title">手动搜索</text>
+      <text class="option-desc">从食物数据库中搜索</text>
+    </view>
+  </view>
+</view>

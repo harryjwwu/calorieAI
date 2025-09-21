@@ -1,0 +1,335 @@
+/* pages/settings/settings.wxss */
+.settings-container {
+  min-height: 100vh;
+  background-color: #f8f9fa;
+  padding-bottom: 120rpx;
+}
+
+/* 用户信息卡片 */
+.user-info-card {
+  background-color: white;
+  margin: 40rpx;
+  border-radius: 16rpx;
+  padding: 40rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.user-header {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32rpx;
+}
+
+.user-avatar {
+  width: 80rpx;
+  height: 80rpx;
+  border-radius: 40rpx;
+  margin-right: 24rpx;
+}
+
+.user-basic {
+  flex: 1;
+}
+
+.user-name {
+  display: block;
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+  margin-bottom: 8rpx;
+}
+
+.user-id {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.edit-btn {
+  background-color: #007AFF;
+  color: white;
+  border: none;
+  border-radius: 20rpx;
+  padding: 16rpx 32rpx;
+  font-size: 28rpx;
+}
+
+.bmi-info {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.bmi-value {
+  display: flex;
+  align-items: baseline;
+  gap: 8rpx;
+}
+
+.bmi-number {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #007AFF;
+}
+
+.bmi-label {
+  font-size: 24rpx;
+  color: #8e8e93;
+}
+
+.bmi-status {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #34C759;
+}
+
+/* 区块样式 */
+.personal-info-section,
+.goals-section,
+.app-settings-section {
+  background-color: white;
+  margin: 0 40rpx 32rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32rpx 40rpx;
+  border-bottom: 1rpx solid #e5e5ea;
+}
+
+.section-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 16rpx;
+}
+
+.action-btn {
+  border: none;
+  border-radius: 16rpx;
+  padding: 12rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.action-btn.cancel {
+  background-color: #f2f2f7;
+  color: #8e8e93;
+}
+
+.action-btn.save {
+  background-color: #007AFF;
+  color: white;
+}
+
+/* 信息列表 */
+.info-list,
+.goals-list,
+.settings-list {
+  padding: 0 40rpx;
+}
+
+.info-item,
+.goal-item,
+.setting-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 32rpx 0;
+  border-bottom: 1rpx solid #e5e5ea;
+}
+
+.info-item:last-child,
+.goal-item:last-child,
+.setting-item:last-child {
+  border-bottom: none;
+}
+
+.info-label,
+.goal-label,
+.setting-label {
+  font-size: 32rpx;
+  color: #000;
+  width: 120rpx;
+}
+
+.info-value {
+  flex: 1;
+  text-align: right;
+  font-size: 32rpx;
+  color: #8e8e93;
+}
+
+.info-input {
+  flex: 1;
+  text-align: right;
+  font-size: 32rpx;
+  color: #000;
+}
+
+.info-picker {
+  flex: 1;
+}
+
+.picker-display {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.picker-display text {
+  font-size: 32rpx;
+  color: #8e8e93;
+}
+
+.arrow-icon {
+  width: 24rpx;
+  height: 24rpx;
+}
+
+/* 目标项样式 */
+.goal-item {
+  align-items: center;
+}
+
+.goal-icon,
+.setting-icon {
+  width: 48rpx;
+  height: 48rpx;
+  margin-right: 24rpx;
+}
+
+.goal-info {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.goal-value {
+  font-size: 32rpx;
+  font-weight: 500;
+  color: #007AFF;
+}
+
+/* 目标设置弹窗 */
+.goal-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  width: 600rpx;
+  background-color: white;
+  border-radius: 24rpx;
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 40rpx;
+  border-bottom: 1rpx solid #e5e5ea;
+}
+
+.modal-title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #000;
+}
+
+.close-btn {
+  background: none;
+  border: none;
+  font-size: 48rpx;
+  color: #8e8e93;
+  padding: 0;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-body {
+  padding: 40rpx;
+}
+
+.goal-input-item {
+  margin-bottom: 40rpx;
+}
+
+.goal-input-item:last-child {
+  margin-bottom: 0;
+}
+
+.input-label {
+  display: block;
+  font-size: 32rpx;
+  color: #8e8e93;
+  margin-bottom: 16rpx;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+
+.goal-input {
+  flex: 1;
+  height: 80rpx;
+  background-color: #f2f2f7;
+  border-radius: 16rpx;
+  padding: 0 24rpx;
+  font-size: 32rpx;
+  border: none;
+}
+
+.input-unit {
+  font-size: 32rpx;
+  color: #8e8e93;
+}
+
+.modal-footer {
+  display: flex;
+  border-top: 1rpx solid #e5e5ea;
+}
+
+.modal-btn {
+  flex: 1;
+  height: 96rpx;
+  border: none;
+  font-size: 36rpx;
+  font-weight: 500;
+}
+
+.modal-btn.cancel {
+  background-color: #f2f2f7;
+  color: #8e8e93;
+}
+
+.modal-btn.confirm {
+  background-color: #007AFF;
+  color: white;
+}

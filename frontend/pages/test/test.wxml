@@ -1,0 +1,92 @@
+<!--测试页面-->
+<view class="container">
+  <view class="header">
+    <text class="title">Cal AI 测试页面</text>
+    <text class="subtitle">用于测试API连接和功能</text>
+  </view>
+
+  <!-- 测试按钮区域 -->
+  <view class="test-section">
+    <text class="section-title">API 测试</text>
+    
+    <button 
+      class="test-btn" 
+      bindtap="testConnection" 
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      测试API连接
+    </button>
+    
+    <button 
+      class="test-btn" 
+      bindtap="testFoodSearch" 
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      测试食物搜索
+    </button>
+    
+    <button 
+      class="test-btn" 
+      bindtap="testLogin" 
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      测试用户登录
+    </button>
+    
+    <button 
+      class="test-btn" 
+      bindtap="testImageUpload" 
+      loading="{{loading}}"
+      disabled="{{loading}}"
+    >
+      测试图片上传
+    </button>
+  </view>
+
+  <!-- 存储管理区域 -->
+  <view class="storage-section">
+    <text class="section-title">存储管理</text>
+    
+    <button class="storage-btn" bindtap="checkStorage">
+      查看本地存储
+    </button>
+    
+    <button class="storage-btn danger" bindtap="clearStorage">
+      清除本地存储
+    </button>
+  </view>
+
+  <!-- 测试结果区域 -->
+  <view class="results-section">
+    <view class="results-header">
+      <text class="section-title">测试结果</text>
+      <button class="clear-btn" bindtap="clearResults">清除</button>
+    </view>
+    
+    <view wx:if="{{testResults.length === 0}}" class="no-results">
+      <text>暂无测试结果</text>
+    </view>
+    
+    <view wx:else class="results-list">
+      <view 
+        wx:for="{{testResults}}" 
+        wx:key="id" 
+        class="result-item {{item.status === '成功' ? 'success' : 'error'}}"
+      >
+        <view class="result-header">
+          <text class="test-name">{{item.testName}}</text>
+          <text class="status">{{item.status}}</text>
+        </view>
+        <view class="result-details">
+          <text>{{item.details}}</text>
+        </view>
+        <view class="result-time">
+          <text>{{item.timestamp}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

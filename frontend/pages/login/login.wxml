@@ -1,0 +1,32 @@
+<!--pages/login/login.wxml -->
+<view class="login-container">
+  <!-- 背景图（包含手机模型） -->
+  <image class="bg-image" src="/images/Cal_AI登录页背景图_高分辨率.png" mode="aspectFill"></image>
+
+  <!-- 登录内容区域（白色区域内） -->
+  <view class="login-content" style="height: 612rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 874rpx; position: absolute">
+    <!-- 品牌标识 -->
+    <view class="brand-container">
+      <view class="logo-container">
+        
+        <text class="brand-name">Cal <text class="brand-ai">AI</text></text>
+      </view>
+      <text class="brand-slogan">智能卡路里追踪助手</text>
+      <text class="brand-description">轻松追踪卡路里，健康生活每一天</text>
+    </view>
+
+    <!-- 登录按钮（新版授权流程） -->
+    <button class="wechat-login-btn" bindtap="getUserProfile" disabled="{{isLoading}}" style="width: 610rpx; display: flex; box-sizing: border-box; left: 0rpx; top: 0rpx">
+      <image class="wechat-icon" src="/images/wechat-icon.png" mode="aspectFit"></image>
+      <text>{{isLoading ? '登录中...' : '微信登录'}}</text>
+    </button>
+
+    <!-- 隐私政策 -->
+    <view class="privacy-policy">
+      <text class="policy-text">登录即表示同意</text>
+      <text class="policy-link" bindtap="showUserAgreement">《用户协议》</text>
+      <text class="policy-text">和</text>
+      <text class="policy-link" bindtap="showPrivacyPolicy">《隐私政策》</text>
+    </view>
+  </view>
+</view>
